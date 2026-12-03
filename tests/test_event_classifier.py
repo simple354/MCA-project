@@ -1,5 +1,5 @@
 """
-Tests for the Phase 4 event classification module (backend/ml/).
+Tests for the event classification module (backend/ml/).
 
 DatasetTests/ModelTests use small, controlled test data built in code -
 not real Windows events - and need no database connection at all.

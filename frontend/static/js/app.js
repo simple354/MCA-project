@@ -1,5 +1,5 @@
 /*
-Dashboard rendering and refresh logic (Phase 6).
+Dashboard rendering and refresh logic.
 
 Reads exclusively through the centralized API layer (frontend/static/js/api.js).
 Never uses innerHTML with data returned by the backend - event messages,

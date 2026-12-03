@@ -1,6 +1,6 @@
 """
 email_sender.py
-Phase 8 - SMTP email construction and delivery.
+SMTP email construction and delivery.
 
 Uses only Python's standard library (smtplib, email.message.EmailMessage)
 - no third-party email service is introduced. All SMTP configuration

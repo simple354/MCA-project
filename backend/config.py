@@ -17,7 +17,7 @@ class Config:
 
     DATABASE_URL = os.environ.get("DATABASE_URL")
 
-    # Isolation Forest configuration (Phase 3 anomaly detection).
+    # Isolation Forest configuration (anomaly detection).
     # Defaults are standard, widely-used starting points for an
     # unsupervised anomaly detection prototype, not arbitrary guesses:
     #   - MODEL_CONTAMINATION: expected proportion of anomalous records
@@ -33,11 +33,11 @@ class Config:
     MODEL_ESTIMATORS = int(os.environ.get("MODEL_ESTIMATORS", 100))
     MODEL_RANDOM_STATE = int(os.environ.get("MODEL_RANDOM_STATE", 42))
 
-    # Random Forest configuration (Phase 4 event classification).
+    # Random Forest configuration (event classification).
     # MODEL_RANDOM_STATE (above) is reused for the split and the forest,
     # so both phases' models are reproducible from one seed.
     #   - RF_ESTIMATORS: number of trees; 100 matches scikit-learn's own
-    #     default and Phase 3's forest size - stable predictions without
+    #     default and the anomaly detector's forest size - stable predictions without
     #     long training times on a small academic dataset.
     #   - RF_MAX_DEPTH: capping tree depth reduces overfitting risk on a
     #     small dataset while keeping trees shallow enough to stay
@@ -53,7 +53,7 @@ class Config:
     _rf_class_weight = os.environ.get("RF_CLASS_WEIGHT", "balanced")
     RF_CLASS_WEIGHT = None if _rf_class_weight.lower() in ("none", "") else _rf_class_weight
 
-    # Email alert/notification configuration (Phase 8).
+    # Email alert/notification configuration.
     # Every value here comes only from environment variables - never
     # hardcoded - so SMTP_PASSWORD in particular is never committed to
     # source control (see .env.example). SMTP_USERNAME/SMTP_PASSWORD

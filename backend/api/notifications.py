@@ -1,7 +1,7 @@
 """
 backend/api/notifications.py
 
-Read-only API for Phase 8 email alert status/history
+Read-only API for email alert status/history
 (backend/database/models.py: NotificationLog - see
 backend/notifications/alert_processor.py for how rows are produced).
 

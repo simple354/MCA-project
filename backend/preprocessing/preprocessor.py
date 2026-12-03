@@ -1,6 +1,6 @@
 """
 preprocessor.py
-Phase 2 - Event Log Preprocessing and Feature Engineering
+Event Log Preprocessing and Feature Engineering
 
 Reads every raw event currently stored in Neon PostgreSQL (the `events`
 table populated by backend/collector/log_collector.py), validates and

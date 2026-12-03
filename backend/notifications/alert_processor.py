@@ -1,6 +1,6 @@
 """
 alert_processor.py
-Phase 8 - the email alert workflow:
+The email alert workflow:
 
     Anomaly Result -> Alert Condition -> Duplicate/Cooldown Check ->
     Create Notification Record -> Send Email -> Update Notification Status

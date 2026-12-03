@@ -1,7 +1,7 @@
 """
 log_collector.py
-Phase 1 - Windows Event Log Collection + Neon PostgreSQL Storage
-Phase 2 - Checkpoint tracking (resume from last-seen position per channel)
+Windows Event Log Collection + Neon PostgreSQL Storage, with
+checkpoint tracking (resume from last-seen position per channel).
 Project: Intelligent Systems for Event Log Generation and Reporting
 
 What it does:
@@ -34,7 +34,7 @@ database table: it is per-machine operational state, not application
 data, so keeping it as a local file avoids any change to the existing
 Neon schema.
 
-Reading backwards (EVENTLOG_BACKWARDS_READ, unchanged from Phase 1)
+Reading backwards (EVENTLOG_BACKWARDS_READ)
 means the newest record comes first, so once a record at or before the
 saved checkpoint is reached, every remaining record in that channel is
 already stored - it is safe to stop reading early instead of always
@@ -107,9 +107,8 @@ def load_checkpoint():
     Returns a dict {log_name: last_seen_record_number}. A missing or
     unreadable checkpoint file is treated as "no checkpoint yet" (an
     empty dict) rather than an error - every channel then falls back to
-    the original Phase 1 behavior of reading the newest
-    MAX_EVENTS_PER_LOG events with no lower bound, so a bad checkpoint
-    file can never cause events to be silently skipped.
+    reading the newest MAX_EVENTS_PER_LOG events with no lower bound,
+    so a bad checkpoint file can never cause events to be silently skipped.
     """
     if not os.path.exists(CHECKPOINT_FILE):
         return {}
@@ -278,11 +277,10 @@ def read_log(log_name, max_events):
     """
     Read the newest events from one Windows log. Returns a list of dicts.
 
-    Unchanged public signature and return type from Phase 1 (several
-    existing tests and callers rely on this) - this now delegates to
-    _read_log_from_position() with no checkpoint, which is exactly
-    equivalent to the original Phase 1 implementation. collect_events()
-    below uses the checkpoint-aware path directly.
+    Kept as a thin wrapper around _read_log_from_position() with no
+    checkpoint, since several existing tests and callers rely on this
+    exact signature and return type. collect_events() below uses the
+    checkpoint-aware path directly.
 
     Access problems (for example a Security log that needs administrator
     rights) are reported and skipped instead of stopping the whole

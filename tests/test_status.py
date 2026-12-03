@@ -1,6 +1,6 @@
 """
 Tests for backend/status.py - collector/scheduler process status
-(Phase 4 live monitoring support).
+for live monitoring.
 
 Pure unit tests - no real Windows Event Log reads, no real database
 connection. Each test uses an isolated temporary status file (never the
@@ -22,8 +22,7 @@ import status as status_module
 class CollectorStatusDerivationTests(unittest.TestCase):
     """
     get_collector_status() must re-derive real state rather than trust
-    a stale file verbatim - these are exactly the cases Phase 4 calls
-    out explicitly (see status_module.get_collector_status()'s docstring).
+    a stale file verbatim (see status_module.get_collector_status()'s docstring).
     """
 
     def setUp(self):

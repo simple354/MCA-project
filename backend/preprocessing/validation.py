@@ -3,7 +3,7 @@ Validation and cleaning for raw events read from the events table.
 
 Duplicate strategy
 -------------------
-This reuses the exact identity key already enforced by the Phase 1
+This reuses the exact identity key already enforced by the
 database constraint (backend/database/models.py: uq_events_identity):
 an event is identified by (event_id, timestamp, provider, computer_name).
 The same event_id can legitimately appear many times (e.g. the same
@@ -88,7 +88,7 @@ def validate_and_clean(df: pd.DataFrame):
     # --- Timestamp normalization ---------------------------------------
     working["timestamp"] = pd.to_datetime(working["timestamp"], errors="coerce")
 
-    # --- Duplicate detection (Phase 1 identity key) ---------------------
+    # --- Duplicate detection (identity key) ---------------------
     duplicate_mask = working.duplicated(subset=DUPLICATE_KEY, keep="first")
     report["duplicate_records"] = int(duplicate_mask.sum())
     working = working.loc[~duplicate_mask].copy()

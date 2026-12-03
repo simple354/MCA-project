@@ -1,5 +1,5 @@
 /*
-Centralized API layer for the dashboard (Phase 6).
+Centralized API layer for the dashboard.
 
 Every dashboard component reads through the functions here instead of
 calling fetch() directly, so error handling (network failures, invalid
@@ -20,7 +20,7 @@ class ApiError extends Error {
 const GENERIC_ERROR_MESSAGE = "Unable to connect to the monitoring service.";
 
 /**
- * Call a backend endpoint that follows the Phase 5 response envelope
+ * Call a backend endpoint that follows the standard response envelope
  * ({"success": true, "data": ...} or {"success": false, "error": {...}}).
  * Returns the parsed "data" value, or throws ApiError with a safe,
  * user-facing message on any failure.

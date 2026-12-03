@@ -1,6 +1,6 @@
 """
 event_classifier.py
-Phase 4 - Supervised Event Classification using Random Forest
+Supervised Event Classification using Random Forest
 
 Trains a Random Forest classifier (scikit-learn:
 sklearn.ensemble.RandomForestClassifier) to predict a rule-based severity
@@ -15,13 +15,13 @@ Normal / Suspicious / Critical - see that module for the full rationale,
 including why this is not a claim of verified malicious activity.
 
 RF_FEATURES reuses backend/ml/data_preparation.py's ML_FEATURES (the same
-Phase 2 feature set Isolation Forest uses), MINUS severity_value:
+feature set Isolation Forest uses), MINUS severity_value:
 severity_value is the field the target label is directly derived from,
 so including it as an input feature would leak the answer into the model
 instead of testing whether the other event characteristics
 (hour_of_day, day_of_week, is_weekend, message_length, event_frequency,
-provider_frequency) predict it. This classifier also never uses Phase
-3's Isolation Forest output as a feature or label, keeping it
+provider_frequency) predict it. This classifier also never uses the
+Isolation Forest's output as a feature or label, keeping it
 independent of that unsupervised model (see label_strategy.py).
 
 Small-dataset honesty
@@ -236,8 +236,8 @@ def build_classification_records(reference_test_df, y_test, y_pred, confidences,
 def save_model(model, model_version=MODEL_VERSION):
     """
     Persist the trained model (fit on the training split) as a local
-    artifact for inspection/reuse, the same way Phase 3 does in
-    backend/ml/anomaly_detector.py. Only ever writes a model this process
+    artifact for inspection/reuse, the same way
+    backend/ml/anomaly_detector.py does. Only ever writes a model this process
     just trained itself.
     """
     os.makedirs(MODELS_DIR, exist_ok=True)
@@ -265,7 +265,7 @@ def main():
     print(f"Processed records available: {len(df)}")
 
     if df.empty:
-        print("No processed events found. Run preprocessing (Phase 2) first.")
+        print("No processed events found. Run preprocessing first.")
         sys.exit(0)
 
     labelled_df, excluded_count = assign_category(df)

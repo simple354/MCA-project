@@ -1,6 +1,6 @@
 """
 label_strategy.py
-Rule-based classification target for Phase 4 (backend/ml/event_classifier.py).
+Rule-based classification target for backend/ml/event_classifier.py.
 
 Random Forest is a supervised algorithm - it needs a target label for
 every training record. This project has no manually verified, human-
@@ -8,7 +8,7 @@ annotated ground truth ("this specific event really was malicious"), so
 inventing one would be dishonest. Instead, this module defines a small,
 fully deterministic, rule-based label derived from a field the project
 already collects and validates: the Windows event level, already encoded
-as severity_value in Phase 2 (see
+as severity_value during preprocessing (see
 backend/preprocessing/feature_engineering.py).
 
 Label definition
@@ -38,11 +38,11 @@ this project. A prediction against this label should be read the same
 way: the model reproducing an explainable severity grouping from other
 event characteristics, not a cybersecurity verdict.
 
-Independent from Phase 3 (Isolation Forest)
+Independent from Isolation Forest
 ------------------------------------------------
-This label is derived only from severity_value - it never uses Phase
-3's anomaly output. That keeps this classifier independent of Isolation
-Forest, avoiding the circularity of training a supervised model to
+This label is derived only from severity_value - it never uses the
+anomaly detector's output. That keeps this classifier independent of
+Isolation Forest, avoiding the circularity of training a supervised model to
 reproduce an unsupervised model's own guesses (or the false step of
 treating an "anomaly" as automatically "malicious"/"Critical").
 

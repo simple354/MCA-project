@@ -1,9 +1,9 @@
 """
 report_data.py
-Phase 7 - Data collection for CSV/PDF event-monitoring reports.
+Data collection for CSV/PDF event-monitoring reports.
 
 Every figure produced here comes straight from the same tables the
-Phase 5 API and Phase 6 dashboard read (ProcessedEvent,
+API and dashboard read (ProcessedEvent,
 EventAnomalyResult, EventClassificationResult), aggregated in SQL the
 same way backend/api/dashboard.py already does - nothing is invented,
 hardcoded, or loaded wholesale into Python. With the default scope
@@ -176,7 +176,7 @@ def collect_report_data(scope="all", start_date=None, end_date=None):
         anomaly_percentage = (total_anomalies / total_analysed * 100) if total_analysed else 0.0
         total_classified = sum(classification_counts.values())
 
-        # Email alert figures (Phase 8) - project-wide totals, not scoped to
+        # Email alert figures - project-wide totals, not scoped to
         # the chosen date range/scope (alerts are a one-time-per-anomaly
         # decision, not a per-report-window figure - see
         # backend/notifications/alert_processor.py). Only a few summary

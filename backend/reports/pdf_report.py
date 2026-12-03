@@ -1,6 +1,6 @@
 """
 pdf_report.py
-Phase 7 - PDF security/event-monitoring report generator
+PDF security/event-monitoring report generator
 (backend/reports/report_data.py collects the underlying data).
 
 Uses ReportLab's Platypus layout engine so tables wrap long text inside

@@ -1,6 +1,6 @@
 """
 test_notification.py
-Phase 8 - manual development/testing command for the email alert system.
+Manual command-line tool for testing the email alert system.
 
 Default (safe) mode validates configuration only and sends nothing:
     python -m notifications.test_notification
@@ -148,7 +148,7 @@ def run_processor():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Phase 8 notification test command.")
+    parser = argparse.ArgumentParser(description="Email notification test command.")
     parser.add_argument(
         "--dry-run", action="store_true",
         help="Show which anomalies are pending an alert decision, without sending email or writing records.",

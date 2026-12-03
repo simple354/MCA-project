@@ -1,5 +1,5 @@
 """
-Tests for the Phase 5 API layer (backend/api/, backend/app.py).
+Tests for the API layer (backend/api/, backend/app.py).
 
 HealthAndValidationTests need no database connection - they check the
 parts of the API that work regardless of DATABASE_URL: the health

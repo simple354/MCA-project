@@ -1,6 +1,6 @@
 """
 alert_policy.py
-Phase 8 - alert condition policy and deduplication identity.
+Alert condition policy and deduplication identity.
 
 Deliberately separate from how an alert is delivered (see
 email_sender.py) and how delivery is sequenced (see alert_processor.py),

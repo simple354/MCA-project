@@ -1,9 +1,9 @@
 """
 anomaly_detector.py
-Phase 3 - Machine Learning Anomaly Detection using Isolation Forest
+Machine Learning Anomaly Detection using Isolation Forest
 
 Trains an Isolation Forest (scikit-learn: sklearn.ensemble.IsolationForest)
-on the numeric features produced by Phase 2 (see
+on the numeric features produced by preprocessing (see
 backend/ml/data_preparation.py for which features and why), scores every
 processed event, and stores the result in the event_anomaly_results table
 alongside the events already sitting in processed_events.
@@ -29,9 +29,9 @@ IMPORTANT - what an anomaly flag does NOT mean: it means the event's
 combination of severity, timing and frequency features was statistically
 unusual compared to the rest of this dataset. It is not evidence of
 malicious activity, a virus, an attack, or a security breach, and no
-part of this module or its output should be described that way. A human
-reviewer deciding what an anomalous event actually represents is outside
-the scope of this phase.
+part of this module or its output should be described that way. Deciding
+what an anomalous event actually represents is a job for a human
+reviewer, not this model.
 
 Unsupervised model, no accuracy metrics
 -------------------------------------------
@@ -46,9 +46,9 @@ Reproducibility and data leakage
 A fixed random_state (see backend/config.py: Config.MODEL_RANDOM_STATE)
 makes training and predictions reproducible between runs. The feature
 set already avoids look-ahead leakage - event_frequency and
-provider_frequency are cumulative-to-date counts computed in Phase 2
-(see feature_engineering.py), so no feature depends on data that had not
-happened yet at the time of that event.
+provider_frequency are cumulative-to-date counts computed during
+preprocessing (see feature_engineering.py), so no feature depends on
+data that had not happened yet at the time of that event.
 
 Run from the backend/ directory:
     python -m ml.anomaly_detector
@@ -212,7 +212,7 @@ def main():
     print(f"Records available: {len(df)}")
 
     if df.empty:
-        print("No processed events found. Run preprocessing (Phase 2) first.")
+        print("No processed events found. Run preprocessing first.")
         sys.exit(0)
 
     X, reference_df = prepare_feature_matrix(df)

@@ -1,5 +1,5 @@
 """
-Tests for the Phase 3 anomaly detection module (backend/ml/).
+Tests for the anomaly detection module (backend/ml/).
 
 FeatureMatrix/ModelTests use small, controlled test data built in code -
 not real Windows events - and need no database connection at all.

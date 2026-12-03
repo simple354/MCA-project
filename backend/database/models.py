@@ -1,12 +1,12 @@
 """
 SQLAlchemy ORM models.
 
-Event holds raw collected data (Phase 1). ProcessedEvent holds cleaned
-data plus engineered features (Phase 2), one row per raw event.
-EventAnomalyResult holds Isolation Forest anomaly detection output
-(Phase 3), one row per (processed event, model version) pair.
-EventClassificationResult holds Random Forest output (Phase 4).
-NotificationLog holds email alert history (Phase 8) - see
+Event holds raw collected data. ProcessedEvent holds cleaned
+data plus engineered features, one row per raw event.
+EventAnomalyResult holds Isolation Forest anomaly detection output,
+one row per (processed event, model version) pair.
+EventClassificationResult holds Random Forest classification output.
+NotificationLog holds email alert history - see
 backend/notifications/alert_processor.py for how rows are produced.
 """
 
@@ -48,7 +48,7 @@ class ProcessedEvent(Base):
     Cleaned event data enriched with basic engineered features.
 
     One row per raw Event (event_ref_id is unique), so re-running the
-    Phase 2 preprocessor updates the existing row for an event instead
+    preprocessor updates the existing row for an event instead
     of creating a duplicate one.
     """
 
@@ -119,7 +119,7 @@ class EventAnomalyResult(Base):
 
 class EventClassificationResult(Base):
     """
-    Random Forest classification result for one processed event (Phase 4).
+    Random Forest classification result for one processed event.
 
     One row per (processed_event_id, model_version) pair, mirroring
     EventAnomalyResult's upsert-by-identity pattern. actual_class is the
@@ -156,7 +156,7 @@ class EventClassificationResult(Base):
 
 class NotificationLog(Base):
     """
-    Email alert history for anomalous events (Phase 8).
+    Email alert history for anomalous events.
 
     dedupe_key identifies "this specific anomaly result" - it is built
     from (processed_event_id, model_version), the same pair

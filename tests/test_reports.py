@@ -1,5 +1,5 @@
 """
-Tests for the Phase 7 reporting module (backend/reports/, backend/api/reports.py).
+Tests for the reporting module (backend/reports/, backend/api/reports.py).
 
 CsvReportTests/PdfReportTests/ReportDataValidationTests use small,
 controlled data built in code and need no database connection.

@@ -1,11 +1,10 @@
 """
 Flask application entry point.
 
-Phase 0 established the placeholder frontend page, the health endpoint,
-and a database connectivity check. Phase 5 adds a read-only REST API
-layer (backend/api/) over the data and ML results built in earlier
-phases - see docs/api.md for the full endpoint reference. The dashboard
-frontend itself is still a later phase.
+Serves the dashboard frontend, a health endpoint, a database
+connectivity check, and a read-only REST API layer (backend/api/) over
+the collected events and ML results - see docs/api.md for the full
+endpoint reference.
 """
 
 import os

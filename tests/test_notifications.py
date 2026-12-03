@@ -1,5 +1,5 @@
 """
-Tests for the Phase 8 email alert/notification system
+Tests for the email alert/notification system
 (backend/notifications/, backend/database/models.py: NotificationLog,
 backend/api/notifications.py).
 
@@ -400,7 +400,7 @@ class LiveAlertProcessorTests(unittest.TestCase):
         finally:
             session.close()
 
-    def _make_anomalous_event(self, model_version="phase8_test_v1", processed_event_id=None):
+    def _make_anomalous_event(self, model_version="notif_test_v1", processed_event_id=None):
         """
         Create an anomaly result for a test event.
 
@@ -409,14 +409,14 @@ class LiveAlertProcessorTests(unittest.TestCase):
         distinct anomaly result (different model_version) for the SAME
         event - reusing the identity instead of inserting another Event
         row with the same (event_id, timestamp, provider, computer_name),
-        which would hit the Phase 1 uq_events_identity unique constraint.
+        which would hit the uq_events_identity unique constraint.
         """
         session = db_module.get_session()
         try:
             if processed_event_id is None:
                 event = Event(
                     event_id=self.TEST_EVENT_ID, timestamp=dt.datetime(2026, 1, 8, 9, 0, 0),
-                    provider="Phase8UnitTest", level="Warning", message="Unit test event message.",
+                    provider="NotificationUnitTest", level="Warning", message="Unit test event message.",
                     log_name="UnitTest", computer_name="UNIT-TEST-PC",
                 )
                 session.add(event)
@@ -507,7 +507,7 @@ class LiveAlertProcessorTests(unittest.TestCase):
         self.assertEqual(mock_send.call_count, 1)
 
     def test_cooldown_blocks_a_second_qualifying_anomaly(self):
-        processed_event_id = self._make_anomalous_event(model_version="phase8_test_v1")
+        processed_event_id = self._make_anomalous_event(model_version="notif_test_v1")
 
         patches = self._enabled_patches()
         for p in patches:
@@ -519,7 +519,7 @@ class LiveAlertProcessorTests(unittest.TestCase):
                 # (different model_version -> different dedupe_key) arriving
                 # immediately after must be cooled down, not sent.
                 self._make_anomalous_event(
-                    model_version="phase8_test_v2", processed_event_id=processed_event_id
+                    model_version="notif_test_v2", processed_event_id=processed_event_id
                 )
                 second_outcomes = alert_processor.process_pending_alerts()
         finally:

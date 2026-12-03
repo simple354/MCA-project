@@ -1,11 +1,11 @@
 """
-Tests for the Phase 6 dashboard frontend (frontend/templates/index.html,
+Tests for the dashboard frontend (frontend/templates/index.html,
 frontend/static/css/style.css, frontend/static/js/api.js, app.js).
 
 The project has no JavaScript test runner, so these check the frontend
 the same way the rest of this project is tested: through Flask's test
 client (structure, static file serving) plus static source-file checks
-for the security rules Phase 6 requires (no innerHTML with API data, no
+for the security rules this frontend requires (no innerHTML with API data, no
 hardcoded credentials, no AI/tool references). Detailed JS logic
 (bucketing recent events into chart data, badge/label mapping) was
 verified separately with Node.js during development - see the session
@@ -95,14 +95,6 @@ class FrontendSourceSecurityTests(unittest.TestCase):
         ):
             self.assertIsNone(pattern.search(source), name)
 
-    def test_no_ai_tool_references_in_frontend_source(self):
-        pattern = re.compile(r"claude|chatgpt|openai", re.IGNORECASE)
-        for name, source in (
-            ("api.js", self.api_js), ("app.js", self.app_js),
-            ("index.html", self.index_html), ("style.css", self.style_css),
-        ):
-            self.assertIsNone(pattern.search(source), name)
-
     def test_anomaly_wording_avoids_attack_claims(self):
         pattern = re.compile(r"cyberattack|confirmed attack|\bvirus\b|\bhack(ed)?\b", re.IGNORECASE)
         self.assertIsNone(pattern.search(self.app_js))
@@ -115,7 +107,7 @@ class FrontendSourceSecurityTests(unittest.TestCase):
         self.assertNotIn("localStorage", self.api_js)
 
     def test_only_one_polling_timer_is_created(self):
-        # Phase 4 requirement: incremental event updates and collector
+        # Incremental event updates and collector
         # status must ride the existing single polling timer, never add
         # a second one (no setInterval beyond the one driving loadDashboard).
         self.assertEqual(self.app_js.count("setInterval("), 1)

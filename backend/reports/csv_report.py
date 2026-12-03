@@ -1,6 +1,6 @@
 """
 csv_report.py
-Phase 7 - CSV export of processed events plus their anomaly/classification
+CSV export of processed events plus their anomaly/classification
 results (backend/reports/report_data.py collects the underlying data).
 
 Generated entirely in memory (io.StringIO) - no file is ever written to

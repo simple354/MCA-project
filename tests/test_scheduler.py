@@ -1,5 +1,5 @@
 """
-Tests for Phase 3/4 continuous collection in backend/scheduler.py.
+Tests for continuous collection in backend/scheduler.py.
 
 All tests here are mocked/pure unit tests - no real Windows Event Log
 reads and no real database connection. The scheduler's own stage-calling

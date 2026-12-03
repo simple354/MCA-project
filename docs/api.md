@@ -70,7 +70,7 @@ database is unreachable.
 
 ### `GET /api/events`
 
-Paginated raw event list (`Event` table, Phase 1). Messages are
+Paginated raw event list (`Event` table). Messages are
 truncated to 200 characters (`message_preview`) to avoid duplicating
 large text across every row of a list response.
 
@@ -112,7 +112,7 @@ Accepts `limit` (no `page`).
 
 ### `GET /api/anomalies`
 
-Paginated Isolation Forest results (`EventAnomalyResult`, Phase 3),
+Paginated Isolation Forest results (`EventAnomalyResult`),
 joined with the source `ProcessedEvent` for context.
 
 **Query parameters**: `page`, `limit`, `severity` (matches
@@ -135,7 +135,7 @@ loading the table into Python: `total_analysed`, `total_anomalies`,
 
 ### `GET /api/classifications`
 
-Paginated Random Forest results (`EventClassificationResult`, Phase 4),
+Paginated Random Forest results (`EventClassificationResult`),
 joined with the source `ProcessedEvent`. `predicted_class` is one of
 `Normal`/`Suspicious`/`Critical` - a rule-based severity grouping, not a
 verified security ground truth (see `backend/ml/label_strategy.py`).
@@ -201,8 +201,8 @@ verified ground truth.
 
 ### `GET /api/notifications/status`
 
-Email alert configuration state and recent activity (Phase 8,
-`NotificationLog`): `alerts_enabled`, `cooldown_minutes`,
+Email alert configuration state and recent activity
+(`NotificationLog`): `alerts_enabled`, `cooldown_minutes`,
 `total_notifications`, `status_counts` (counts grouped by status),
 `last_alert_sent_at`, `last_attempt_status`, `last_attempt_at`.
 

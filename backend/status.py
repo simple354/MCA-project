@@ -1,6 +1,6 @@
 """
 status.py
-Collector/scheduler process status - Phase 4 live monitoring support.
+Collector/scheduler process status for live monitoring.
 
 Deliberately a small, lightweight module with no heavy dependencies
 (pandas/scikit-learn/pywin32) - backend/scheduler.py uses it to record

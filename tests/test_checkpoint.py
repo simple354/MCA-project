@@ -1,5 +1,5 @@
 """
-Tests for Phase 2 checkpoint tracking in backend/collector/log_collector.py.
+Tests for checkpoint tracking in backend/collector/log_collector.py.
 
 Three groups, deliberately separated by what they actually exercise:
 

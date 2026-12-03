@@ -1,13 +1,13 @@
 """
-Data preparation for Phase 3 anomaly detection.
+Data preparation for anomaly detection.
 
 Loads processed event records (backend/database/models.py: ProcessedEvent,
-built by Phase 2 - see backend/preprocessing/feature_engineering.py) and
+built by backend/preprocessing/feature_engineering.py) and
 turns them into a numeric feature matrix Isolation Forest can train on.
 
 Which features are used, and why
 -----------------------------------
-ML_FEATURES reuses the exact feature set produced by Phase 2
+ML_FEATURES reuses the exact feature set produced by preprocessing
 (FEATURE_COLUMNS in feature_engineering.py) - it is not a separate,
 possibly-drifting list:
 
@@ -26,8 +26,8 @@ possibly-drifting list:
     provider_frequency      How often this provider has logged so far -
                           rare providers stand out.
 
-These are exactly the numeric/boolean columns Phase 2 already validated
-and stored - not every column on ProcessedEvent is used. Deliberately
+These are exactly the numeric/boolean columns preprocessing already
+validated and stored - not every column on ProcessedEvent is used. Deliberately
 excluded, per the project's data-handling policy:
 
     - id / event_ref_id / event_id: primary/foreign keys and the raw
