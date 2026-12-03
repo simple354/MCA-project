@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Event Log Monitoring System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-title">
+            <h1>Intelligent Event Log Monitoring System</h1>
+            <p class="header-subtitle">Security event monitoring dashboard</p>
+        </div>
+        <div class="header-status">
+            <span id="status-indicator" class="status-pill status-unknown" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="status-text">Checking status...</span>
+            </span>
+            <span id="last-refreshed" class="last-refreshed">Last updated: never</span>
+            <button id="refresh-button" class="refresh-button" type="button">Refresh</button>
+        </div>
+    </header>
+
+    <main class="dashboard" id="dashboard">
+        <div id="global-error" class="error-banner" hidden role="alert">
+            <span id="global-error-text"></span>
+            <button id="global-retry-button" class="retry-button" type="button">Retry</button>
+        </div>
+
+        <section class="glass-card live-monitoring-card" aria-labelledby="live-monitoring-heading">
+            <h2 id="live-monitoring-heading">Live Monitoring</h2>
+            <p class="section-note">Real status of the background collector process - not merely whether this website is reachable.</p>
+            <div class="live-monitoring-body">
+                <div class="collector-status-summary">
+                    <span id="collector-status-indicator" class="status-pill collector-state-unknown" role="status" aria-live="polite">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span id="collector-status-text">Checking...</span>
+                    </span>
+                    <dl class="collector-fact-grid">
+                        <div><dt>Last successful collection</dt><dd id="collector-last-success">&mdash;</dd></div>
+                        <div><dt>Last collection attempt</dt><dd id="collector-last-attempt">&mdash;</dd></div>
+                        <div><dt>Collection interval</dt><dd id="collector-interval">&mdash;</dd></div>
+                        <div><dt>Events collected (last cycle)</dt><dd id="collector-events-last-cycle">&mdash;</dd></div>
+                    </dl>
+                    <p id="collector-detail" class="chart-status" hidden></p>
+                </div>
+                <div class="live-activity-panel">
+                    <h3>Live Activity</h3>
+                    <ul id="live-activity-feed" class="live-activity-feed">
+                        <li class="live-feed-empty">No new events observed yet this session.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Summary statistics">
+            <article class="glass-card summary-card accent-events">
+                <p class="summary-label">Total Events</p>
+                <p class="summary-value" id="summary-total-events">&mdash;</p>
+            </article>
+            <article class="glass-card summary-card accent-anomalies">
+                <p class="summary-label">Total Anomalies</p>
+                <p class="summary-value" id="summary-total-anomalies">&mdash;</p>
+            </article>
+            <article class="glass-card summary-card accent-percentage">
+                <p class="summary-label">Anomaly Percentage</p>
+                <p class="summary-value" id="summary-anomaly-percentage">&mdash;</p>
+            </article>
+            <article class="glass-card summary-card accent-classified">
+                <p class="summary-label">Total Classified Events</p>
+                <p class="summary-value" id="summary-total-classified">&mdash;</p>
+            </article>
+        </section>
+
+        <section class="charts-grid" aria-label="Visualizations">
+            <article class="glass-card chart-card">
+                <h2>Event Activity</h2>
+                <p class="chart-description">Event volume from the most recently collected records.</p>
+                <div class="chart-wrapper">
+                    <canvas id="event-activity-chart" role="img" aria-label="Event activity over time"></canvas>
+                </div>
+                <p class="chart-status" id="event-chart-status" hidden></p>
+            </article>
+            <article class="glass-card chart-card">
+                <h2>Anomaly Overview</h2>
+                <p class="chart-description">Normal vs. anomalous events, based on the trained detection model. An anomalous result reflects an unusual statistical pattern, not a confirmed security incident.</p>
+                <div class="chart-wrapper">
+                    <canvas id="anomaly-chart" role="img" aria-label="Normal versus anomalous event counts"></canvas>
+                </div>
+                <p class="chart-status" id="anomaly-chart-status" hidden></p>
+            </article>
+            <article class="glass-card chart-card">
+                <h2>Classification Overview</h2>
+                <p class="chart-description">Predicted event categories from the classification model.</p>
+                <div class="chart-wrapper">
+                    <canvas id="classification-chart" role="img" aria-label="Event classification counts by category"></canvas>
+                </div>
+                <p class="chart-status" id="classification-chart-status" hidden></p>
+            </article>
+        </section>
+
+        <section class="glass-card table-card" aria-labelledby="events-heading">
+            <h2 id="events-heading">Recent Events</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Timestamp</th>
+                            <th scope="col">Event ID</th>
+                            <th scope="col">Provider</th>
+                            <th scope="col">Level</th>
+                            <th scope="col">Log Name</th>
+                            <th scope="col">Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="events-table-body">
+                        <tr><td colspan="6" class="table-loading">Loading recent events...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="glass-card table-card" aria-labelledby="anomalies-heading">
+            <h2 id="anomalies-heading">Recent Anomalies</h2>
+            <p class="section-note">An anomaly reflects an unusual statistical pattern identified by the model, not a confirmed security incident.</p>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Timestamp</th>
+                            <th scope="col">Event</th>
+                            <th scope="col">Severity</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Anomaly Score</th>
+                            <th scope="col">Model Version</th>
+                        </tr>
+                    </thead>
+                    <tbody id="anomalies-table-body">
+                        <tr><td colspan="6" class="table-loading">Loading recent anomalies...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="glass-card table-card" aria-labelledby="reports-heading">
+            <h2 id="reports-heading">Reports</h2>
+            <p class="section-note">Download the current event-monitoring data as a CSV export or a formatted PDF report.</p>
+            <div class="reports-controls">
+                <button id="download-csv-button" class="refresh-button" type="button">Download CSV</button>
+                <button id="download-pdf-button" class="refresh-button" type="button">Download PDF</button>
+            </div>
+            <p id="reports-status" class="chart-status" hidden></p>
+        </section>
+
+        <section class="glass-card table-card" aria-labelledby="notifications-heading">
+            <h2 id="notifications-heading">Email Alerts</h2>
+            <p class="section-note">Email notifications sent when the anomaly detection model flags unusual activity (see the Recent Anomalies section above).</p>
+            <div class="notification-status-grid">
+                <p>Alerts: <span id="notification-enabled-badge" class="badge badge-neutral">&mdash;</span></p>
+                <p>Last alert sent: <span id="notification-last-sent">&mdash;</span></p>
+                <p>Last attempt status: <span id="notification-last-status">&mdash;</span></p>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Created</th>
+                            <th scope="col">Subject</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Sent At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notifications-table-body">
+                        <tr><td colspan="4" class="table-loading">Loading notification history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="glass-card table-card" aria-labelledby="classifications-heading">
+            <h2 id="classifications-heading">Recent Classifications</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Timestamp</th>
+                            <th scope="col">Event</th>
+                            <th scope="col">Predicted Class</th>
+                            <th scope="col">Confidence</th>
+                            <th scope="col">Model Version</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classifications-table-body">
+                        <tr><td colspan="5" class="table-loading">Loading recent classifications...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

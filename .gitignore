@@ -1,0 +1,40 @@
+# Environment configuration (contains real credentials, never commit)
+.env
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python bytecode / cache
+__pycache__/
+*.pyc
+
+# Local development tool/session directories
+.claude/
+
+# Local/prototype databases
+# (the final architecture uses Neon PostgreSQL, not local database files)
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+
+# Generated ML model artifacts (retrainable from Neon data, not committed)
+backend/ml/models/*.joblib
+backend/ml/models/*.pkl
+
+# Windows Event Log collector checkpoint (Phase 2): per-machine runtime
+# state tracking the last-seen record position per log channel - not
+# application data, regenerates automatically, never shared across machines.
+backend/collector/checkpoint.json
+
+# Scheduler process status (Phase 3): per-machine runtime state (pid,
+# running/stopped, last cycle outcome) - not application data, rewritten
+# every cycle, meaningless on any machine other than the one that wrote it.
+backend/status.json
+
+# NOTE: the data/ directory is intentionally NOT ignored.
+# The raw and processed event CSVs are part of the project deliverable,
+# so they are kept in version control instead of being hidden.

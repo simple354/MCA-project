@@ -1,0 +1,3 @@
+﻿event_id,timestamp,provider,level,message,log_name,computer_name
+10016,2026-11-30 23:42:23,DCOM,Warning,"<The description for Event ID ( 10016 ) in Source ( 'DCOM' ) could not be found. It contains the following insertion string(s):'application-specific, Local, Activation, {2593F8B9-4EAF-457C-B68A-50F6B8EA6B54}, {15C20B67-12E7-4BB6-92BB-7AFF07997402}, MEGATRON, rexsh, S-1-5-21-1880720903-443889895-4031148906-1001, LocalHost (Using LRPC), Unavailable, Unavailable'.>",System,Megatron
+4,2026-11-30 23:41:54,Virtual Disk Service,Information,Service stopped.,System,Megatron
